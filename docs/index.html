@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nilku: a small, private browser</title>
+<meta name="description" content="A free, open-source web browser with tabs down the side, for macOS, Windows and Linux.">
+<meta property="og:image" content="https://nithinyadavg.github.io/nilku/split.png">
+<link rel="icon" href="icon.svg">
+<style>
+  :root { --h: 300; --h2: 40; --c: .077; --angle: 160deg; --ink: oklch(.25 .06 var(--h)); --soft: oklch(.25 .06 var(--h) / .78); --card: oklch(.98 .01 var(--h)); --line: oklch(.25 .06 var(--h) / .2); }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body { min-height: 100vh; color: var(--ink); font: 18px/1.55 system-ui, sans-serif;
+    background: linear-gradient(var(--angle), oklch(.89 var(--c) var(--h)), oklch(.89 var(--c) var(--h2))) fixed; }
+  a { color: inherit; text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; align-items: center; gap: 24px; padding: 20px 0; }
+  nav img { width: 36px; display: block; margin-right: auto; }
+  nav a { text-decoration: none; font-weight: 600; }
+  header { padding: 56px 0 40px; }
+  h1 { font-size: clamp(72px, 17vw, 208px); font-weight: 750; line-height: .86; letter-spacing: -.055em; margin-left: -.04em; }
+  .lead { max-width: 560px; margin: 32px 0 28px; font-size: clamp(20px, 2.4vw, 25px); line-height: 1.4; text-wrap: pretty; }
+  .get { display: inline-block; padding: 14px 24px; border-radius: 12px; background: var(--ink); color: var(--card); font-weight: 650; text-decoration: none; }
+  .small { margin-top: 12px; color: var(--soft); font-size: 16px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 30px 60px -30px oklch(.25 .08 var(--h) / .5); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 28px 0 0; }
+  .try button { width: 36px; height: 36px; border: 0; border-radius: 50%; cursor: pointer; }
+  .try button[aria-pressed=true] { outline: 3px solid var(--ink); outline-offset: 3px; }
+  h2 { font-size: clamp(32px, 5vw, 52px); line-height: 1.05; letter-spacing: -.03em; font-weight: 700; text-wrap: balance; }
+  section { padding: 104px 0 0; }
+  dl { margin-top: 36px; border-top: 1px solid var(--line); }
+  dl div { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  dt { font-weight: 700; font-size: 20px; }
+  dd { max-width: 620px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .two p { margin-top: 18px; max-width: 480px; }
+  pre { margin-top: 24px; padding: 18px 20px; border-radius: 12px; background: var(--card); font: 15px/1.7 ui-monospace, Menlo, Consolas, monospace; overflow-x: auto; }
+  footer { margin-top: 104px; padding: 28px 0 48px; border-top: 1px solid var(--line); color: var(--soft); font-size: 16px; }
+  @media (max-width: 760px) { dl div, .two { grid-template-columns: 1fr; gap: 6px; } .two { gap: 32px; } section { padding-top: 72px; } header { padding-top: 32px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+<div class="wrap">
+  <nav><img src="icon.svg" alt="Nilku"><a href="#build">Build</a><a href="https://github.com/nithinyadavg/nilku">GitHub</a></nav>
+  <header>
+    <h1>Nilku</h1>
+    <p class="lead">A small browser with its tabs down the side. It forgets where you have been, and it looks the way you want.</p>
+    <a class="get" href="https://github.com/nithinyadavg/nilku/releases">Download</a>
+    <p class="small">Free and open source, for macOS, Windows and Linux. Early: expect bugs.</p>
+  </header>
+  <figure><img src="split.png" width="1280" height="820" alt="Nilku showing an article and notes side by side, with a Shopping stack in the sidebar"></figure>
+  <div class="try" role="group" aria-label="Try a colour"><span>Every space has its own colours. Try one on this page:</span></div>
+
+  <section>
+    <h2>What is in it</h2>
+    <dl>
+      <div><dt>Spaces</dt><dd>Separate sets of tabs for separate parts of your life, each with its own look and logins. Swipe the sidebar to move between them.</dd></div>
+      <div><dt>Home pages</dt><dd>Fifteen shortcuts per space. Mail and calendar in one, films in another.</dd></div>
+      <div><dt>Stacks</dt><dd>Open two shops and they gather into a Shopping stack. Travel, food, jobs and code do the same.</dd></div>
+      <div><dt>Mini player</dt><dd>Shorts open in a small window that stays on top of your work. Any page can move there and back.</dd></div>
+      <div><dt>Notes</dt><dd>Write beside the page you are reading. Add a passphrase and they are saved encrypted.</dd></div>
+      <div><dt>Split view</dt><dd>Up to four pages at once, each with its own close button in the corner.</dd></div>
+    </dl>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>It forgets by default</h2>
+      <p>No account, no tracking and no server. History is never saved. Cookies and logins are gone when you quit, unless you ask a profile to stay signed in.</p>
+      <p>Your spaces, shortcuts and pinned tabs are kept in one readable file on your own computer.</p>
+    </div>
+    <figure><img src="home.png" width="1280" height="820" loading="lazy" alt="A space's home page with shortcuts to mail, calendar and video"></figure>
+  </section>
+
+  <section id="build">
+    <h2>Build your own</h2>
+    <p style="margin-top:18px;max-width:620px">Nilku uses the web engine your system already has: WebKit on macOS and Linux, and Microsoft's Chromium-based WebView2 on Windows. The sidebar is plain HTML and CSS, so making it yours is easy.</p>
+<pre>git clone https://github.com/nithinyadavg/nilku
+cd nilku
+bash scripts/mac.sh      # macOS
+cargo run --release      # Windows and Linux</pre>
+    <p class="small"><a href="https://github.com/nithinyadavg/nilku#build-it">What each system needs first</a></p>
+  </section>
+
+  <footer>Nilku, say NEEL-koo, comes from “blue eye” in Telugu and Kannada. Made by <a href="https://github.com/nithinyadavg">Nithin Yadav Gopinath</a> together with Claude. MIT licensed.</footer>
+</div>
+<script>
+  const looks = { Dusk: [300, 40, 160], Lagoon: [190, 265, 140], Mango: [95, 35, 180], Indigo: [275, 275, 160], Tulsi: [155, 155, 160], Kumkum: [18, 18, 160] };
+  const root = document.documentElement.style, group = document.querySelector(".try");
+  for (const [name, [h, h2, a]] of Object.entries(looks)) {
+    const b = document.createElement("button");
+    b.ariaLabel = b.title = name;
+    b.ariaPressed = name === "Dusk";
+    b.style.background = `linear-gradient(${a}deg, oklch(.64 .13 ${h}), oklch(.64 .13 ${h2}))`;
+    b.onclick = () => {
+      root.setProperty("--h", h); root.setProperty("--h2", h2); root.setProperty("--angle", a + "deg");
+      for (const o of group.querySelectorAll("button")) o.ariaPressed = o === b;
+    };
+    group.append(b);
+  }
+</script>

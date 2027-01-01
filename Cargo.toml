@@ -1,0 +1,31 @@
+[package]
+name = "nilku"
+version = "0.2.0"
+edition = "2024"
+description = "A calm, private, open-source browser with a vertical sidebar"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tao = "0.38"
+url = "2"
+wry = "0.58"
+dirs = "6"
+argon2 = "0.6.0"
+chacha20poly1305 = "0.11.0"
+getrandom = "0.4.4"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.19"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+muda = { version = "0.22", default-features = false }
+objc2 = "0.6"
+objc2-web-kit = { version = "0.3", features = ["WKPreferences", "WKWebViewConfiguration", "WKWebsiteDataStore"] }
+objc2-foundation = { version = "0.3", features = ["NSUUID"] }
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1

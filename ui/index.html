@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Nilku</title>
+<link rel="stylesheet" href="/style.css">
+<body>
+<div id="edge" aria-hidden="true"></div>
+<aside id="side">
+  <header class="drag">
+    <div class="nav">
+      <button data-key="back" title="Back" aria-label="Back"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button data-key="forward" title="Forward" aria-label="Forward"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+      <button data-key="reload" title="Reload" aria-label="Reload"><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3"/></svg></button>
+      <button data-key="sidebar" title="Hide sidebar" aria-label="Hide sidebar"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6.5 3v10"/></svg></button>
+    </div>
+  </header>
+
+  <section id="browse">
+    <button id="address" title="Edit address"></button>
+    <div id="lists">
+      <button id="spacename" title="Open this space's home page"></button>
+      <ul id="pinned"></ul>
+      <div class="rule"><span></span><button id="clear">Clear</button></div>
+      <button id="new"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>New tab</button>
+      <ul id="open"></ul>
+    </div>
+  </section>
+
+  <section id="settings" hidden>
+    <div id="s-tabs" role="tablist">
+      <button role="tab" data-page="space">Space</button><button role="tab" data-page="look">Look</button><button role="tab" data-page="browser">Browser</button>
+    </div>
+    <div id="s-body">
+      <div data-of="space">
+        <label>Name <input id="s-name" maxlength="24"></label>
+        <label>Logins <select id="s-profile"></select></label>
+        <label class="check"><input type="checkbox" id="s-keep"> Stay signed in after quitting</label>
+        <p>Keeps this profile's cookies on this computer. Leave it off on a shared one.</p>
+        <button class="wide" id="s-forget">Sign out of all sites</button>
+        <button class="wide" id="s-remove">Delete space</button>
+      </div>
+      <div data-of="look">
+        <h2>This space</h2>
+        <div id="l-presets" role="group" aria-label="Colour presets"></div>
+        <label>Colour <input type="range" id="l-hue" class="hue" min="0" max="359"></label>
+        <label>Strength <input type="range" id="l-tint" min="0" max="100"></label>
+        <label class="check"><input type="checkbox" id="l-two"> Blend into a second colour</label>
+        <div id="l-blend">
+          <label>Second colour <input type="range" id="l-hue2" class="hue" min="0" max="359"></label>
+          <label>Direction <input type="range" id="l-angle" min="0" max="360" step="5"></label>
+        </div>
+        <label>Texture <select id="l-texture">
+          <option value="none">None</option><option value="grain">Grain</option><option value="dots">Dots</option>
+          <option value="lines">Lines</option><option value="weave">Weave</option></select></label>
+        <label id="l-amountrow">Texture strength <input type="range" id="l-amount" min="5" max="100"></label>
+        <h2>Every space</h2>
+        <label>Appearance <select id="c-mode"><option value="auto">Match system</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+        <label>Font <select id="c-font"><option value="system">System</option><option value="rounded">Rounded</option><option value="serif">Serif</option><option value="mono">Monospace</option></select></label>
+        <label>Text size <input type="range" id="c-text" min="12" max="16"></label>
+        <label>Row height <input type="range" id="c-row" min="28" max="44" step="2"></label>
+        <label>Sidebar width <input type="range" id="c-width" min="200" max="340" step="4"></label>
+        <label>Roundness <input type="range" id="c-radius" min="0" max="20"></label>
+        <label>Sidebar on the <select id="c-side"><option value="left">left</option><option value="right">right</option></select></label>
+        <button class="wide" id="l-reset">Reset look</button>
+      </div>
+      <div data-of="browser">
+        <label>Search with <select id="s-engine"></select></label>
+        <label>Sleep unused tabs <select id="s-sleep">
+          <option value="5">after 5 minutes</option><option value="15">after 15 minutes</option>
+          <option value="60">after an hour</option><option value="0">never</option></select></label>
+        <label class="check"><input type="checkbox" id="s-stack"> Group similar sites into stacks</label>
+        <label class="check"><input type="checkbox" id="s-shorts"> Open short videos in the mini player</label>
+        <label class="check"><input type="checkbox" id="s-remember"> Remember spaces, looks and pinned tabs</label>
+        <p>Saved on this computer only. History is never saved.</p>
+      </div>
+    </div>
+    <button class="wide" id="s-done">Done</button>
+  </section>
+
+  <p id="toast" role="status"></p>
+  <footer>
+    <div id="spaces"></div>
+    <button id="addspace" title="New space" aria-label="New space"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button>
+    <button id="gear" title="Settings" aria-label="Settings"><svg viewBox="0 0 16 16"><path d="M2 5h7M13 5h1M2 11h1M7 11h7"/><circle cx="11" cy="5" r="2"/><circle cx="5" cy="11" r="2"/></svg></button>
+  </footer>
+</aside>
+
+<main>
+  <div id="bar" hidden>
+    <input id="query" spellcheck="false" autocomplete="off" aria-label="Search or enter an address">
+    <ul id="results"></ul>
+  </div>
+  <div id="stage"></div>
+</main>
+<script src="/look.js"></script>
+<script src="/home.js"></script>
+<script src="/app.js"></script>
